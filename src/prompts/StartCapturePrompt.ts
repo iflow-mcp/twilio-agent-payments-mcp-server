@@ -1,6 +1,5 @@
 import { EventEmitter } from 'events';
 import { GetPromptResult } from "@modelcontextprotocol/sdk/types.js";
-import { RequestHandlerExtra } from "@modelcontextprotocol/sdk/shared/protocol.js";
 import { z } from 'zod';
 
 // Helper function for prompt text
@@ -40,7 +39,7 @@ export function startCapturePrompt() {
         name: "StartCapture",
         description: "Prompt for starting the payment capture process",
         schema: { callSid: z.string().describe("The Twilio Call SID") },
-        execute: function (args: { callSid: string }, extra: RequestHandlerExtra): GetPromptResult | Promise<GetPromptResult> {
+        execute: function (args: { callSid: string }, extra: any): GetPromptResult | Promise<GetPromptResult> {
             const { callSid } = args;
 
             if (!callSid) {

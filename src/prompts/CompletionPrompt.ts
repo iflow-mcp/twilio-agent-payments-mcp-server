@@ -1,6 +1,5 @@
 import { EventEmitter } from 'events';
 import { GetPromptResult } from "@modelcontextprotocol/sdk/types.js";
-import { RequestHandlerExtra } from "@modelcontextprotocol/sdk/shared/protocol.js";
 
 const COMPLETION_PROMPT_TEXT = `
     # Placeholder: Payment Capture Completion
@@ -29,7 +28,7 @@ export function completionPrompt() {
         name: "Completion",
         description: "Prompt for payment capture completion",
         schema: undefined,
-        execute: function (extra: RequestHandlerExtra): GetPromptResult | Promise<GetPromptResult> {
+        execute: function (extra: any): GetPromptResult | Promise<GetPromptResult> {
             return {
                 messages: [
                     {

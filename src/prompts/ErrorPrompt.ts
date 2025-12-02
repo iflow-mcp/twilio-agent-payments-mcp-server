@@ -1,6 +1,5 @@
 import { EventEmitter } from 'events';
 import { GetPromptResult } from "@modelcontextprotocol/sdk/types.js";
-import { RequestHandlerExtra } from "@modelcontextprotocol/sdk/shared/protocol.js";
 
 const ERROR_PROMPT_TEXT = `
     # Placeholder: Error Handling
@@ -29,7 +28,7 @@ export function errorPrompt() {
         name: "Error",
         description: "Prompt for handling errors during payment capture",
         schema: undefined,
-        execute: function (extra: RequestHandlerExtra): GetPromptResult | Promise<GetPromptResult> {
+        execute: function (extra: any): GetPromptResult | Promise<GetPromptResult> {
             return {
                 messages: [
                     {

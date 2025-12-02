@@ -1,6 +1,5 @@
 import { EventEmitter } from 'events';
 import { GetPromptResult } from "@modelcontextprotocol/sdk/types.js";
-import { RequestHandlerExtra } from "@modelcontextprotocol/sdk/shared/protocol.js";
 
 const CARD_NUMBER_PROMPT_TEXT = `
     # Placeholder: Card Number Capture
@@ -28,7 +27,7 @@ export function cardNumberPrompt() {
         name: "CardNumber",
         description: "Prompt for capturing the card number",
         schema: undefined,
-        execute: function (extra: RequestHandlerExtra): GetPromptResult | Promise<GetPromptResult> {
+        execute: function (extra: any): GetPromptResult | Promise<GetPromptResult> {
             return {
                 messages: [
                     {

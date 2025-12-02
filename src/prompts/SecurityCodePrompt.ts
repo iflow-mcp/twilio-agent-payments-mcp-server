@@ -1,6 +1,5 @@
 import { EventEmitter } from 'events';
 import { GetPromptResult } from "@modelcontextprotocol/sdk/types.js";
-import { RequestHandlerExtra } from "@modelcontextprotocol/sdk/shared/protocol.js";
 
 const SECURITY_CODE_PROMPT_TEXT = `
     # Placeholder: Security Code Capture
@@ -28,7 +27,7 @@ export function securityCodePrompt() {
         name: "SecurityCode",
         description: "Prompt for capturing the card security code",
         schema: undefined,
-        execute: function (extra: RequestHandlerExtra): GetPromptResult | Promise<GetPromptResult> {
+        execute: function (extra: any): GetPromptResult | Promise<GetPromptResult> {
             return {
                 messages: [
                     {
